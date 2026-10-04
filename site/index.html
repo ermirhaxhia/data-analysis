@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Analyst Course — Kerkim</title>
+<link rel="stylesheet" href="style.css?v=1754a6479b">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+</head>
+<body>
+  <header>
+    <h1>Data Analyst Course</h1>
+    <p class="subtitle">Kerko nje koncept, perkufizim, ose shembull kodi / SQL nga kursi</p>
+    <div class="search-box">
+      <input type="text" id="search" placeholder="p.sh. CONCAT, alias, ETL, variabla..." autofocus>
+      <span id="count"></span>
+      <button id="cheatsheet-btn" type="button" class="cheatsheet-toggle">📋 Cheat Sheet</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="chapters" id="chapters"></aside>
+    <main id="results"></main>
+  </div>
+
+  <main id="cheatsheet" class="cheatsheet-page" hidden>
+    <div class="cheatsheet-intro">
+      <h2>Cheat Sheet -- Cilin Perdor Kur?</h2>
+      <p>Referencë e shpejtë "cilin model/funksion/teknikë për cilën situatë" -- për detaje te
+      plota (kod, formula, verifikime) kërko termin në kutinë e kërkimit. Kolona "Pse" jep
+      arsyen kryesore të zgjedhjes, jo të vetmen.</p>
+    </div>
+
+    <h2 class="cs-course-title">Data Analyst Bootcamp</h2>
+
+    <section class="cs-group">
+      <h3>SQL -- JOIN Types (Kapitulli 9)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>JOIN</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>INNER JOIN</td><td>Vetem rreshtat qe kane perputhje ne TE DYJA tabelat</td><td>Me i rrepte -- heq te paperputhurat nga te dyja anet</td></tr>
+          <tr><td>LEFT (OUTER) JOIN</td><td>Gjithe rreshtat e tabeles SE MAJTES, +perputhjet nga e djathta</td><td>Ruajtja e te gjithe te dhenave "primare" (p.sh. te gjithe klientet)</td></tr>
+          <tr><td>RIGHT (OUTER) JOIN</td><td>Gjithe rreshtat e tabeles SE DJATHTES, +perputhjet nga e majta</td><td>I njejte me LEFT JOIN, vetem tabelat e kthyera</td></tr>
+          <tr><td>FULL OUTER JOIN</td><td>Gjithe rreshtat nga TE DYJA tabelat, perputhje ose jo</td><td>Asnje rresht nuk humbet -- NULL kur s'ka perputhje</td></tr>
+          <tr><td>LEFT/RIGHT ANTI JOIN</td><td>Vetem rreshtat PA perputhje (p.sh. klientet pa porosi)</td><td>LEFT JOIN + <code>WHERE right.id IS NULL</code></td></tr>
+          <tr><td>SELF JOIN</td><td>Krahasim i rreshtave te NJE tabele me vetveten</td><td>P.sh. punonjes vs mbikqyresi i tij ne te njejten tabele</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>SQL -- Window Functions (Kapitulli 10)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Funksioni</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>ROW_NUMBER()</td><td>Duhet numer unik sekuencial per cdo rresht</td><td>Gjithmone unik, pa lidhje me barazi vlerash</td></tr>
+          <tr><td>RANK()</td><td>Renditje, barazite marrin te njejtin rang (me "vrima")</td><td>P.sh. 1,2,2,4 -- kercen numrat pas barazimit</td></tr>
+          <tr><td>DENSE_RANK()</td><td>Renditje, barazite marrin te njejtin rang (pa "vrima")</td><td>P.sh. 1,2,2,3 -- s'kercen numra</td></tr>
+          <tr><td>LAG() / LEAD()</td><td>Duhet vlera e rreshtit PARAARDHES / PASUES</td><td>P.sh. krahasimi i shitjeve muaj-pas-muaji</td></tr>
+          <tr><td>FIRST_VALUE() / LAST_VALUE()</td><td>Duhet vlera e pare/fundit brenda nje "dritareje"</td><td>Kujdes: LAST_VALUE kerkon frame te plote te specifikuar</td></tr>
+          <tr><td>ISNULL() / COALESCE()</td><td>Zevendesim vlerash NULL me nje default</td><td>COALESCE punon me shume baza te dhenash, pranon &gt;2 argumente</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>Statistika -- Tendenca Qendrore &amp; Dispersion (Kapitulli 4)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Matja</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>Mean</td><td>Te dhena simetrike, pa outliers te medhenj</td><td>Perdor te gjithe vlerat, por e ndjeshme ndaj outliers</td></tr>
+          <tr><td>Median</td><td>Te dhena te shtrembera (skewed) ose me outliers</td><td>Rezistente ndaj vlerave ekstreme</td></tr>
+          <tr><td>Mode</td><td>Te dhena kategorike, ose shperndarje multi-modale</td><td>I vetmi qe funksionon mire me te dhena jo-numerike</td></tr>
+          <tr><td>Variance / Std Deviation</td><td>Duhet matje e shperndarjes ne te njejtat njesi (Std Dev)</td><td>Std Dev eshte rrenja e Variances -- krahasueshme me mean</td></tr>
+          <tr><td>IQR (Interquartile Range)</td><td>Zbulim outliers, te dhena te shtrembera</td><td>Rezistent ndaj ekstremeve -- baze per Box Plot</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>Shperndarjet Probabilitare -- Cilen Perdor Kur (Kapitulli 5)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Shperndarja</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>Bernoulli</td><td>Nje provim i vetem, 2 rezultate (po/jo)</td><td>Rasti me i thjeshte -- baze per Binomial</td></tr>
+          <tr><td>Binomial</td><td>N provime te pavarura, te njejtin probabilitet suksesi</td><td>P.sh. numri i "goditjeve" ne N perpjekje</td></tr>
+          <tr><td>Poisson</td><td>Numri i ngjarjeve ne nje interval kohe/hapesire fikse</td><td>P.sh. thirrje ne call center per ore</td></tr>
+          <tr><td>Normal / Gaussian</td><td>Te dhena natyrore, simetrike rreth mesatares</td><td>Baze per shume teste statistikore (CLT)</td></tr>
+          <tr><td>Uniforme</td><td>Te gjitha rezultatet njesoj te mundshme</td><td>P.sh. hedhja e nje zari te drejte</td></tr>
+          <tr><td>Log-Normale / Pareto</td><td>Te dhena shume te shtrembera (p.sh. te ardhura, cmime)</td><td>Logu i vlerave eshte normal; Pareto -- rregulli 80/20</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>Testimi i Hipotezave -- Cilin Test Perdor (Kapitulli 6)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Testi</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>Z-Test</td><td>N i madh (&gt;30), ose varianca e popullsise e njohur</td><td>Perdor shperndarjen normale standarde</td></tr>
+          <tr><td>T-Test</td><td>N i vogel (&lt;30), varianca e popullsise E PANJOHUR</td><td>Student's T -- bishta me te trasha per pasigurine e vogel te N-se</td></tr>
+          <tr><td>Chi-Square Test</td><td>Te dhena KATEGORIKE -- test per "goodness of fit" ose pavaresi</td><td>Krahason frekuencat e vezhguara vs te pritura</td></tr>
+          <tr><td>ANOVA</td><td>Krahasim i mesatareve mes 3+ grupeve</td><td>Nje F-test i vetem -- shmang shume T-teste te pershkala</td></tr>
+          <tr><td>Confidence Interval</td><td>Duhet interval, jo vetem nje vlere pike (point estimate)</td><td>Jep nje "range" me nivel besueshmerie (p.sh. 95%)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>BI &amp; Tools -- Power BI vs Excel vs Snowflake (Kapitulli 13-15)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Mjeti</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>Excel</td><td>Analize e shpejte, dataset i vogel, ad-hoc</td><td>Fleksibel, i njohur, pa setup -- por limit rreshtash/shkallezim</td></tr>
+          <tr><td>Power BI</td><td>Dashboard interaktiv, raportim i perserituri per ekip/organizate</td><td>Lidhje direkte me shume burime, refresh automatik, DAX</td></tr>
+          <tr><td>Snowflake</td><td>Volum i madh te dhenash, duhet performance ne query mbi miliona rreshta</td><td>Cloud data warehouse -- ndan storage nga compute, shkallezohet</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <h2 class="cs-course-title">Machine Learning A-Z</h2>
+
+    <section class="cs-group">
+      <h3>Regression (ML 1-8)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Modeli</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>Simple / Multiple Linear</td><td>Marredhenie <strong>lineare</strong> mes features dhe target</td><td>Interpretim i qarte i koeficienteve (<code>b_0</code>, <code>b_1</code>...)</td></tr>
+          <tr><td>Polynomial</td><td>Lidhje jo-lineare, por "e lemuar" (smooth curve)</td><td>Ruan interpretueshmeri, shton fuqi me <code>degree</code></td></tr>
+          <tr><td>SVR</td><td>Te dhena me outliers, duhet tolerance (margjine) per gabime te vogla</td><td>Epsilon-tube: injoron gabime brenda nje zone</td></tr>
+          <tr><td>Decision Tree</td><td>Jo-linear, pak features, duhet interpretueshmeri (rregulla IF/ELSE)</td><td>Vendimmarrje e qarte, por rrezik overfitting</td></tr>
+          <tr><td>Random Forest</td><td>Jo-linear, shume features, accuracy &gt; interpretim</td><td>Ensemble pemesh -- redukton variance/overfitting</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>Classification (ML 9-17)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Modeli</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>Logistic Regression</td><td>Duhet probabilitet + ndarje lineare mes klasash</td><td>I shpejte, interpretim i qarte, baseline i mire</td></tr>
+          <tr><td>K-NN</td><td>Dataset i vogel, s'ka kohe per "trajnim" kompleks</td><td>Pa trajnim fare -- krahason direkt me fqinjet</td></tr>
+          <tr><td>SVM</td><td>Ndarje e qarte LINEARE mes klasave, margjine maksimale</td><td>Robust, punon mire edhe me pak te dhena</td></tr>
+          <tr><td>Kernel SVM</td><td>Ndarje JO-lineare mes klasave</td><td>"Kernel trick" -- harton ne dimension me te larte</td></tr>
+          <tr><td>Naive Bayes</td><td>Tekst/NLP, dataset i madh, duhet shpejtesi</td><td>I shpejte, punon mire edhe me pak te dhena trajnimi</td></tr>
+          <tr><td>Decision Tree</td><td>Duhet interpretueshmeri MAKSIMALE (rregulla te qarta)</td><td>Mund te "lexosh" vendimet direkt nga pema</td></tr>
+          <tr><td>Random Forest</td><td>Accuracy e larte, pak overfitting, s'duhet interpretim i thelle</td><td>Ensemble -- "urtesia e turmes"</td></tr>
+          <tr><td>XGBoost</td><td>Performance MAKSIMALE (shpesh fituesi "default")</td><td>Gradient boosting -- shpejte, i sakte, pa Feature Scaling</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>Clustering (ML 18-19)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Modeli</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>K-Means</td><td>Dataset i madh, ke nje ide per numrin e klustereve (ose perdor Elbow Method)</td><td>I shpejte, shkallezohet mire</td></tr>
+          <tr><td>Hierarchical</td><td>S'e di numrin e klustereve, dataset i vogel/mesem</td><td>Dendrogram jep pamje te plote, s'kerkon numer paracaktuar</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>Association Rule Learning (ML 20-21)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Modeli</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>Apriori</td><td>Duhen rregulla te DREJTUARA (A -&gt; B) me Confidence/Lift</td><td>Zgjedhja standarde -- me shume informacion biznesi</td></tr>
+          <tr><td>Eclat</td><td>Vetem grupe produktesh te shpeshta (Support), duhet shpejtesi</td><td>Me i thjeshte/shpejte, por me pak kontekst</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>Reinforcement Learning (ML 22-23)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Modeli</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>Upper Confidence Bound</td><td>Feedback i MENJEHERSHEM i disponueshem, duhet determinizem</td><td>I thjeshte, pa faktor rastesie</td></tr>
+          <tr><td>Thompson Sampling</td><td>Feedback i VONUAR/batch, duhet performance maksimale</td><td>Probabilistik -- verifikuar me i fuqishem ne praktike</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>NLP (ML 24) &amp; Deep Learning (ML 25-26)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Modeli</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>Bag of Words + Naive Bayes</td><td>Sentiment analysis, klasifikim bazë teksti</td><td>I thjeshte, baze e mire per NLP klasike</td></tr>
+          <tr><td>ANN</td><td>Te dhena TABELARE/strukturuara (jo imazhe)</td><td>Mund te mesoje marredhenie komplekse jo-lineare</td></tr>
+          <tr><td>CNN</td><td>Imazhe, computer vision</td><td>Feature detectors -- ruan strukturen hapesinore</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>Dimensionality Reduction (ML 27-29)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Modeli</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>PCA</td><td>UNSUPERVISED, duhet reduktim dimensionesh</td><td>Maksimizon variancen e shpjeguar</td></tr>
+          <tr><td>LDA</td><td>SUPERVISED, synim klasifikimi</td><td>Maksimizon ndarjen mes klasave (perdor <code>y</code>)</td></tr>
+          <tr><td>Kernel PCA</td><td>Problem JO-LINEAR</td><td>Kernel trick + PCA ne dimension me te larte</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="cs-group">
+      <h3>Model Selection &amp; Evaluimi (ML 7, 16, 17, 30-31)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Teknika</th><th>Kur e Perdor</th><th>Pse</th></tr></thead>
+        <tbody>
+          <tr><td>k-Fold Cross Validation</td><td>GJITHMONE para se te besosh nje accuracy</td><td>1 test set i vetem mund te "gënjejë" -- CV jep mesatare+std</td></tr>
+          <tr><td>Grid Search</td><td>Kerkon te gjesh hiperparametrat optimale</td><td>Testim sistematik, i vleresuar permes k-Fold CV</td></tr>
+          <tr><td>Confusion Matrix / Precision-Recall</td><td>Dataset i pabalancuar, Type I vs Type II eshte i rendesishem</td><td>Accuracy VETEM mund te mashtroje ("Accuracy Paradox")</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/highlightjs/highlight.min.js"></script>
+  <script src="vendor/highlightjs/python.min.js"></script>
+  <script src="vendor/highlightjs/sql.min.js"></script>
+  <script src="vendor/highlightjs/r.min.js"></script>
+  <script src="data.js?v=1754a6479b"></script>
+  <script src="app.js?v=1754a6479b"></script>
+</body>
+</html>

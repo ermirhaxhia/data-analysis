@@ -1,0 +1,17 @@
+# Obsidian vault state (local-only, per-device, s'ben pjese ne permbajtjen e projektit)
+.obsidian/
+
+# Claude Code local session state
+.claude/
+
+# Jupyter
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+.DS_Store

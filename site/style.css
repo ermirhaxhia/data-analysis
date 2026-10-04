@@ -1,0 +1,506 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f9f8f6;
+  --bg-card: #ffffff;
+  --text: #232323;
+  --muted: #6b6b68;
+  --border: #e3e0d8;
+  --accent: #2f5a7c;
+  --code-bg: #f2f0ea;
+  --mark-bg: #fef08a;
+  --error: #9a3d3d;
+  --error-bg: #fbeeee;
+  --sql: #3f6b52;
+  --r: #7a4f8c;
+  --syn-string: #8a5a2b;
+  --syn-number: #b5641f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181a;
+    --bg-card: #1e1f22;
+    --text: #e8e6e1;
+    --muted: #9a9893;
+    --border: #33342f;
+    --accent: #7fa8c9;
+    --code-bg: #131313;
+    --mark-bg: #6b5b00;
+    --error: #d98787;
+    --error-bg: #2a1e1e;
+    --sql: #86b89a;
+    --r: #b98fcf;
+    --syn-string: #dcae6f;
+    --syn-number: #e2985a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+/* Prosa (titujt dhe teksti brenda kartave) -- font serif per nje ndjesi "libri" */
+h1, h2, h3, .card p, .card li {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+header {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-block: 32px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.subtitle {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#search {
+  flex: 1;
+  font-size: 1rem;
+  font-family: inherit;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  min-width: 0;
+}
+
+#search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+#count { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+
+.cheatsheet-toggle {
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cheatsheet-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.cheatsheet-toggle.active { background: var(--accent); border-color: var(--accent); color: var(--bg-card); }
+
+.cheatsheet-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-block: 20px 40px;
+}
+
+.cheatsheet-intro h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+.cheatsheet-intro p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+.cs-course-title {
+  margin: 28px 0 12px;
+  padding-top: 16px;
+  border-top: 2px solid var(--border);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+.cs-course-title:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+
+.cs-group {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.cs-group h3 {
+  margin: 0 0 10px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+.cs-group table {
+  border-collapse: collapse;
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-size: 0.92rem;
+  width: 100%;
+}
+
+.cs-group th, .cs-group td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cs-group th {
+  background: var(--code-bg);
+  font-weight: 600;
+  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.cs-group td:first-child { font-weight: 600; white-space: nowrap; }
+.cs-group code {
+  font-family: "SF Mono", Consolas, Menlo, monospace;
+  background: var(--code-bg);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 0.85em;
+}
+
+.cs-group .table-wrap { overflow-x: auto; }
+
+@media (max-width: 600px) {
+  .cs-group td:first-child { white-space: normal; }
+}
+
+.layout {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-block: 20px 40px;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Gotcha: nje selektor klase si ".layout { display: grid }" ne CSS te autorit
+   MBIZOTERON rregullin default te browser-it "[hidden] { display: none }" (te dyja
+   kane te njejten specificitet, por autor > user-agent ne cascade) -- prandaj duhet
+   nje rregull EKSPLICIT per ta respektuar atributin "hidden" ne praktike. */
+.layout[hidden] { display: none; }
+
+/* Sidebar -- si nje tabele permbajtjeje (table of contents), jo butona */
+.chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding-right: 4px;
+  border-right: 1px solid var(--border);
+}
+
+.chip {
+  border: none;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  padding: 6px 12px;
+  font-size: 0.83rem;
+  cursor: pointer;
+  background: none;
+  color: var(--muted);
+  text-align: left;
+  width: 100%;
+}
+
+.chip:hover { border-left-color: var(--border); color: var(--text); }
+
+.chip.active {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.chip.all-chip {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.course-group { margin-top: 10px; }
+.course-group:first-of-type { margin-top: 2px; }
+
+.course-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text);
+  border-left: 2px solid transparent;
+}
+
+.course-header:hover { color: var(--accent); }
+.course-header.active { border-left-color: var(--accent); color: var(--accent); }
+
+.course-header .caret {
+  color: var(--muted);
+  font-size: 0.7rem;
+  width: 10px;
+  display: inline-block;
+}
+
+.course-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+  margin-left: 12px;
+}
+
+main {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    display: block;
+  }
+  .chapters {
+    position: static;
+    display: block;
+    max-height: none;
+    overflow-y: visible;
+    margin-bottom: 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .course-chapters {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .chip {
+    width: auto;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    padding: 4px 8px;
+  }
+  .chip:hover { border-left-color: transparent; border-bottom-color: var(--border); }
+  .chip.active { border-left-color: transparent; border-bottom-color: var(--accent); }
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.card .breadcrumb {
+  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--accent);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.card p { margin: 0 0 8px; }
+
+.card h3 {
+  margin: 16px 0 4px;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.card ul, .card ol {
+  margin: 0 0 8px;
+  padding-left: 22px;
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+.card li { margin: 2px 0; }
+
+.card .table-wrap {
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.card table {
+  border-collapse: collapse;
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-size: 0.92rem;
+  width: 100%;
+}
+
+.card th, .card td {
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.card th {
+  background: var(--code-bg);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.card td code, .card th code { white-space: nowrap; }
+
+.card code {
+  font-family: "SF Mono", Consolas, Menlo, monospace;
+  background: var(--code-bg);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 0.85em;
+}
+
+.card p.note {
+  color: var(--muted);
+  font-style: italic;
+  border-left: 3px solid var(--border);
+  padding-left: 10px;
+}
+
+.card pre {
+  font-family: "SF Mono", Consolas, Menlo, monospace;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.code-block {
+  position: relative;
+  margin: 8px 0 0;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-card);
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.copy-btn:hover { opacity: 1; color: var(--accent); border-color: var(--accent); }
+.copy-btn.copied { color: var(--sql); border-color: var(--sql); opacity: 1; }
+
+/* Syntax highlighting (highlight.js core, i ngarkuar lokalisht -- pa temë të jashtme,
+   vetem nje paletë minimale konsistente me pjesën tjeter te site-it). */
+.hljs-keyword, .hljs-selector-tag { color: var(--accent); font-weight: 600; }
+.hljs-string, .hljs-doctag { color: var(--syn-string); }
+.hljs-number { color: var(--syn-number); }
+.hljs-comment, .hljs-quote { color: var(--muted); font-style: italic; }
+.hljs-built_in, .hljs-title.function_, .hljs-title.class_, .hljs-type { color: var(--r); }
+.hljs-literal { font-weight: 600; }
+
+.card .lang-label {
+  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 10px 0 -4px;
+}
+
+.lang-label.lang-error { color: var(--error); }
+.lang-label.lang-python { color: var(--accent); }
+.lang-label.lang-sql { color: var(--sql); }
+.lang-label.lang-r { color: var(--r); }
+.lang-label.lang-math { color: var(--muted); }
+
+pre.block-error {
+  background: var(--error-bg);
+  border-color: var(--error);
+}
+
+.math-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 12px;
+  margin: 8px 0 0;
+  overflow-x: auto;
+}
+
+.math-block .katex-display { margin: 0; }
+
+.lang-label.lang-svg { color: var(--accent); }
+
+.diagram-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 12px;
+  margin: 8px 0 0;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.diagram-block svg {
+  max-width: 100%;
+  height: auto;
+}
+
+mark {
+  background: var(--mark-bg);
+  color: inherit;
+  border-radius: 2px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0;
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+}
