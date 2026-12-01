@@ -1,38 +1,33 @@
-:root {
-  color-scheme: light dark;
-  --bg: #f9f8f6;
-  --bg-card: #ffffff;
-  --text: #232323;
-  --muted: #6b6b68;
-  --border: #e3e0d8;
-  --accent: #2f5a7c;
-  --code-bg: #f2f0ea;
-  --mark-bg: #fef08a;
-  --error: #9a3d3d;
-  --error-bg: #fbeeee;
-  --sql: #3f6b52;
-  --r: #7a4f8c;
-  --syn-string: #8a5a2b;
-  --syn-number: #b5641f;
-}
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('vendor/fonts/inter-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('vendor/fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('vendor/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2212; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #17181a;
-    --bg-card: #1e1f22;
-    --text: #e8e6e1;
-    --muted: #9a9893;
-    --border: #33342f;
-    --accent: #7fa8c9;
-    --code-bg: #131313;
-    --mark-bg: #6b5b00;
-    --error: #d98787;
-    --error-bg: #2a1e1e;
-    --sql: #86b89a;
-    --r: #b98fcf;
-    --syn-string: #dcae6f;
-    --syn-number: #e2985a;
-  }
+/* Dizajni i njëjtë me modele.ermirhaxhia.com: Inter + JetBrains Mono, sipërfaqe të bardha, theks blu. */
+:root {
+  color-scheme: light;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+  --bg: #ffffff;
+  --bg-subtle: #f6f8fb;
+  --bg-card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e3e8ef;
+  --border-strong: #cbd5e1;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-soft: #eaf1ff;
+  --code-bg: #f6f8fb;
+  --mark-bg: #fef3c7;
+  --error: #b91c1c;
+  --error-bg: #fdecec;
+  --sql: #166534;
+  --r: #7c3aed;
+  --syn-string: #92400e;
+  --syn-number: #b45309;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
 }
 
 * { box-sizing: border-box; }
@@ -42,13 +37,10 @@ body {
   padding: 0 16px;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.55;
-}
-
-/* Prosa (titujt dhe teksti brenda kartave) -- font serif per nje ndjesi "libri" */
-h1, h2, h3, .card p, .card li {
-  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
 header {
@@ -83,7 +75,7 @@ h1 {
   font-family: inherit;
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: var(--bg-card);
   color: var(--text);
   min-width: 0;
@@ -91,14 +83,14 @@ h1 {
 
 #search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-#count { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+#count { color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
 
 .cheatsheet-toggle {
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   padding: 9px 14px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: var(--bg-card);
   color: var(--text);
   cursor: pointer;
@@ -118,13 +110,11 @@ h1 {
   margin: 0 0 8px;
   font-size: 1.3rem;
   font-weight: 600;
-  font-family: Georgia, Cambria, "Times New Roman", serif;
 }
 
 .cheatsheet-intro p {
   margin: 0 0 20px;
   color: var(--muted);
-  font-family: Georgia, Cambria, "Times New Roman", serif;
 }
 
 .cs-course-title {
@@ -134,14 +124,13 @@ h1 {
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--accent);
-  font-family: Georgia, Cambria, "Times New Roman", serif;
 }
 .cs-course-title:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
 
 .cs-group {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--r-md);
   padding: 16px 20px;
   margin-bottom: 16px;
 }
@@ -150,12 +139,10 @@ h1 {
   margin: 0 0 10px;
   font-size: 1.02rem;
   font-weight: 600;
-  font-family: Georgia, Cambria, "Times New Roman", serif;
 }
 
 .cs-group table {
   border-collapse: collapse;
-  font-family: Georgia, Cambria, "Times New Roman", serif;
   font-size: 0.92rem;
   width: 100%;
 }
@@ -170,8 +157,8 @@ h1 {
 .cs-group th {
   background: var(--code-bg);
   font-weight: 600;
-  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  font-size: 0.78rem;
+  font-family: var(--font);
+  font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--muted);
@@ -179,9 +166,9 @@ h1 {
 
 .cs-group td:first-child { font-weight: 600; white-space: nowrap; }
 .cs-group code {
-  font-family: "SF Mono", Consolas, Menlo, monospace;
+  font-family: var(--mono);
   background: var(--code-bg);
-  border-radius: 3px;
+  border-radius: 6px;
   padding: 1px 5px;
   font-size: 0.85em;
 }
@@ -226,7 +213,7 @@ h1 {
   border-left: 2px solid transparent;
   border-radius: 0;
   padding: 6px 12px;
-  font-size: 0.83rem;
+  font-size: 0.875rem;
   cursor: pointer;
   background: none;
   color: var(--muted);
@@ -244,7 +231,7 @@ h1 {
 
 .chip.all-chip {
   text-transform: uppercase;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.04em;
   font-weight: 600;
   margin-bottom: 4px;
@@ -258,7 +245,7 @@ h1 {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
   color: var(--text);
@@ -270,7 +257,7 @@ h1 {
 
 .course-header .caret {
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   width: 10px;
   display: inline-block;
 }
@@ -320,15 +307,15 @@ main {
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--r-md);
   padding: 18px 20px;
   margin-bottom: 16px;
 }
 
 .card .breadcrumb {
-  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font);
   color: var(--accent);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 6px;
@@ -351,7 +338,6 @@ main {
 .card ul, .card ol {
   margin: 0 0 8px;
   padding-left: 22px;
-  font-family: Georgia, Cambria, "Times New Roman", serif;
 }
 
 .card li { margin: 2px 0; }
@@ -363,7 +349,6 @@ main {
 
 .card table {
   border-collapse: collapse;
-  font-family: Georgia, Cambria, "Times New Roman", serif;
   font-size: 0.92rem;
   width: 100%;
 }
@@ -384,9 +369,9 @@ main {
 .card td code, .card th code { white-space: nowrap; }
 
 .card code {
-  font-family: "SF Mono", Consolas, Menlo, monospace;
+  font-family: var(--mono);
   background: var(--code-bg);
-  border-radius: 3px;
+  border-radius: 6px;
   padding: 1px 5px;
   font-size: 0.85em;
 }
@@ -399,13 +384,13 @@ main {
 }
 
 .card pre {
-  font-family: "SF Mono", Consolas, Menlo, monospace;
+  font-family: var(--mono);
   background: var(--code-bg);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--r-md);
   padding: 10px 12px;
   overflow-x: auto;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   margin: 0;
 }
 
@@ -418,11 +403,11 @@ main {
   position: absolute;
   top: 6px;
   right: 6px;
-  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  font-size: 0.7rem;
+  font-family: var(--font);
+  font-size: 0.875rem;
   padding: 3px 8px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--r-md);
   background: var(--bg-card);
   color: var(--muted);
   cursor: pointer;
@@ -442,9 +427,9 @@ main {
 .hljs-literal { font-weight: 600; }
 
 .card .lang-label {
-  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font);
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--muted);
   text-transform: uppercase;
@@ -466,7 +451,7 @@ pre.block-error {
 .math-block {
   background: var(--code-bg);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--r-md);
   padding: 14px 12px;
   margin: 8px 0 0;
   overflow-x: auto;
@@ -479,7 +464,7 @@ pre.block-error {
 .diagram-block {
   background: var(--code-bg);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--r-md);
   padding: 14px 12px;
   margin: 8px 0 0;
   overflow-x: auto;
@@ -502,5 +487,78 @@ mark {
   text-align: center;
   color: var(--muted);
   padding: 40px 0;
-  font-family: Georgia, Cambria, "Times New Roman", serif;
 }
+
+/* ---- Shtrirja në stilin e modele.ermirhaxhia.com ---- */
+body { padding: 0; font-variant-numeric: tabular-nums; text-rendering: optimizeLegibility; }
+h1, h2, h3 { color: var(--text); text-wrap: balance; letter-spacing: -0.01em; }
+a { color: var(--accent); }
+:focus { outline: none; }
+:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--r-sm); outline: 2px solid transparent; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: var(--r-md); z-index: 200; font-weight: 600; }
+.skip:focus { left: 8px; }
+
+header {
+  position: sticky; top: 0; z-index: 50; max-width: none; margin: 0; padding: 0;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.header-inner { max-width: 1280px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.brand { display: flex; align-items: center; gap: 12px; flex: none; }
+.brand-mark { display: inline-flex; gap: 3px; align-items: flex-end; height: 24px; }
+.brand-mark i { display: block; width: 6px; border-radius: 3px; background: var(--muted); }
+.brand-mark i:nth-child(1) { height: 10px; opacity: 0.55; }
+.brand-mark i:nth-child(2) { height: 17px; background: var(--accent); opacity: 0.7; }
+.brand-mark i:nth-child(3) { height: 24px; background: var(--accent); }
+header h1 { margin: 0; font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+.subtitle { display: none; }
+.search-box { flex: 1 1 420px; min-width: 0; }
+#search { height: 44px; padding: 0 18px; border-radius: var(--r-pill); background: var(--bg-subtle); border-color: var(--border); font-size: 1rem; }
+#search:focus { outline: none; border-color: var(--accent); box-shadow: var(--focus-ring); }
+#count { color: var(--muted); }
+.cheatsheet-toggle { height: 44px; padding: 0 18px; border-radius: var(--r-pill); font-weight: 500; font-size: 1rem; background: var(--bg-subtle); }
+.cheatsheet-toggle:hover { border-color: var(--accent); color: var(--accent-strong); }
+.cheatsheet-toggle.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.layout, .cheatsheet-page { max-width: 1280px; padding-inline: 24px; padding-block: 24px 64px; }
+.layout { grid-template-columns: 280px minmax(0, 1fr); gap: 32px; }
+.chapters { top: 84px; max-height: calc(100vh - 100px); padding: 12px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--bg-subtle); }
+.chip, .course-header { min-height: 40px; display: flex; align-items: center; border-radius: 10px; border-left: 0; font-size: 0.9375rem; }
+.chip { padding: 8px 12px; color: var(--text); }
+.chip:hover { background: rgba(15, 23, 42, 0.05); color: var(--text); }
+.chip.active, .course-header.active { background: var(--accent-soft); color: var(--accent-strong); font-weight: 600; box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.25); }
+.course-header { padding: 8px 12px; }
+.course-header:hover { background: rgba(15, 23, 42, 0.05); color: var(--text); }
+.course-chapters { border-left: 1px solid var(--border-strong); }
+.card, .cs-group { box-shadow: var(--shadow-1); padding: 24px; }
+.card .breadcrumb { font-weight: 600; letter-spacing: 0.04em; }
+.card h2 { font-size: 1.5rem; line-height: 1.3; font-weight: 700; }
+.card h3 { font-size: 1.1875rem; }
+.card code, .cs-group code { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 6px; font-size: 0.9375rem; }
+.card pre code { border: 0; background: none; padding: 0; }
+.card pre { border-radius: var(--r-md); }
+.card th, .cs-group th { background: var(--bg-subtle); }
+.card p.note { font-style: normal; border-left: 0; padding-left: 0; }
+.copy-btn { min-height: 32px; border-radius: var(--r-sm); font-size: 0.875rem; }
+@media (max-width: 760px) {
+  .header-inner { padding: 12px 16px; }
+  .layout, .cheatsheet-page { padding-inline: 16px; }
+  .chapters { position: static; max-height: none; }
+  .card, .cs-group { padding: 18px; }
+  .chip { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; } }
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px) {
+  .search-box { flex-wrap: wrap; flex-basis: 100%; }
+  #search { flex: 1 1 100%; }
+  #count { flex: 1 1 auto; }
+  .chapters { max-height: 240px; overflow-y: auto; margin-bottom: 20px; border: 1px solid var(--border); }
+  .course-chapters { margin-left: 8px; padding-left: 6px; }
+  .chip { display: inline-flex; width: auto; padding: 6px 10px; border-bottom: 0; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-pill); }
+  .chip.active { border-color: var(--accent); }
+  .chip.all-chip { display: flex; width: 100%; }
+}
+.card, .cs-group { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.code-block, .table-wrap, .math-block, .diagram-block { max-width: 100%; min-width: 0; }
+.card pre { max-width: 100%; overflow-wrap: normal; }
