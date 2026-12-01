@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "data-analysis",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "site" },
+  "routes": [{ "pattern": "dataanalysis.ermirhaxhia.com", "custom_domain": true }],
+  "observability": { "enabled": true }
+}
